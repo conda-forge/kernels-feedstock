@@ -41,10 +41,8 @@ requirements:
     - packaging >=20.0
     - pyyaml >=6
     - tomlkit >=0.13.3
-    - if: python <"3.11"
-      then:
-        - tomli >=2.0
-        - typing-extensions >=4.0
+  # kernels' metadata also lists tomli/typing-extensions for py<3.11, but the
+  # feedstock builds python >=${{ python_min }} (3.11), so they are not needed.
   extras:
     benchmark:
       - matplotlib-base >=3.7.0
