@@ -36,7 +36,7 @@ requirements:
     - pip
     - python ${{ python_min }}.*
   run:
-    - python >=${{ python_min }}
+    - python
     - huggingface_hub >=1.32.0
     - packaging >=20.0
     - pyyaml >=6
