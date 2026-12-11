@@ -16,11 +16,43 @@ Current build status
 
 
 <table><tr>
-    <td>All platforms:</td>
+    <td>GitHub Actions</td>
     <td>
       <a href="https://github.com/conda-forge/kernels-feedstock/actions/workflows/conda-build.yml">
         <img src="https://github.com/conda-forge/kernels-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
+    </td>
+  </tr>
+    
+  <tr>
+    <td>Azure</td>
+    <td>
+      <details>
+        <summary>
+          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=30353&branchName=main">
+            <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/kernels-feedstock?branchName=main">
+          </a>
+        </summary>
+        <table>
+          <thead><tr><th>Variant</th><th>Status</th></tr></thead>
+          <tbody><tr>
+              <td>osx_64_is_python_mintruepython3.11.____cpython</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=30353&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/kernels-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_is_python_mintruepython3.11.____cpython" alt="variant">
+                </a>
+              </td>
+            </tr><tr>
+              <td>osx_arm64_is_python_mintruepython3.11.____cpython</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=30353&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/kernels-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_is_python_mintruepython3.11.____cpython" alt="variant">
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
     </td>
   </tr>
 </table>
@@ -123,6 +155,21 @@ mamba repoquery depends kernels --channel conda-forge
 
 </details>
 
+
+Optional Dependencies
+---------------------
+
+`kernels-feedstock` defines the following [CEP-44] optional
+dependency groups:
+
+| Install | Optional Dependencies |
+| --- | --- |
+| `kernels[extras=benchmark]` | `matplotlib-base` `numpy` `pytorch` `tabulate` |
+| `kernels[extras=curated-xpu]` | `apache-tvm-ffi` `einops` |
+| `kernels[extras=curated]` | `apache-tvm-ffi` `einops` `nvidia-cutlass-dsl` |
+| `kernels[extras=torch]` | `pytorch` |
+
+[CEP-44]: https://github.com/conda/ceps/blob/main/cep-0044.md
 
 
 About conda-forge
