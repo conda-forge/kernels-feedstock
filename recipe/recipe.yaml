@@ -23,15 +23,16 @@ build:
 
 requirements:
   build:
-    - maturin >=1.16,<2
     - if: build_platform != target_platform
       then:
         - python
         - cross-python_${{ target_platform }}
+        - maturin >=1.16,<2
     - ${{ compiler('rust') }}
     - ${{ stdlib('c') }}
     - cargo-bundle-licenses
   host:
+    - maturin >=1.16,<2
     - pip
     - python ${{ python_min }}.*
   run:
