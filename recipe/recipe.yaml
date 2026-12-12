@@ -1,47 +1,56 @@
 schema_version: 1
 
 context:
-  version: "0.16.2"
+  name: kernels
+  version: "0.19.1"
 
 package:
-  name: kernels
+  name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  - url: https://files.pythonhosted.org/packages/source/k/kernels/kernels-${{ version }}.tar.gz
-    sha256: 4cf3be5e133ff5c7f5114410bffd3eee1eb98c6abd71d6ccbeb8307170364d50
+  - url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+    sha256: 86950bdaead9890c68e9e87aed507167590f46e55994d08e9061db9150b2c173
   - url: https://raw.githubusercontent.com/huggingface/kernels/v${{ version }}/LICENSE
     sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     file_name: LICENSE
 
 build:
   number: 0
-  noarch: python
-  python:
-    entry_points:
-      - kernels=kernels.cli:main
-  script: ${{ PYTHON }} -m pip install . -vv
+  script:
+    - ${{ PYTHON }} -m pip install . -vv
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
 
 requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - maturin >=1.16,<2
+    - ${{ compiler('rust') }}
+    - ${{ stdlib('c') }}
+    - cargo-bundle-licenses
   host:
-    - python ${{ python_min }}.*
+    - maturin >=1.16,<2
     - pip
-    - setuptools
+    - python ${{ python_min }}.*
   run:
-    - python >=${{ python_min }}
-    - huggingface_hub >=1.10.0
-    - kernels-data >=0.16.0
+    - python
+    - huggingface_hub >=1.32.0
     - packaging >=20.0
     - pyyaml >=6
-    - sigstore >=4,<5
-    - tomli >=2.0
     - tomlkit >=0.13.3
+  # kernels' metadata also lists tomli/typing-extensions for py<3.11, but the
+  # feedstock builds python >=${{ python_min }} (3.11), so they are not needed.
   extras:
     benchmark:
       - matplotlib-base >=3.7.0
       - numpy >=2.0.2
       - tabulate >=0.9.0
       - pytorch
+    sigstore:
+      - sigstore >=4,<5
     torch:
       - pytorch
     curated:
@@ -68,8 +77,11 @@ about:
   repository: https://github.com/huggingface/kernels
   summary: Download compute kernels from Hugging Face Hub
   license: Apache-2.0
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
 
 extra:
   recipe-maintainers:
     - baszalmstra
+    - setu4993
