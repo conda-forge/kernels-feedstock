@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.17.0"
+  version: "0.19.1"
 
 package:
   name: kernels
@@ -9,7 +9,7 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/k/kernels/kernels-${{ version }}.tar.gz
-    sha256: 28cc712bd7f76165a67364ab1171b6896996355d57f3ec9d1c40ea2ead770bfc
+    sha256: 86950bdaead9890c68e9e87aed507167590f46e55994d08e9061db9150b2c173
   - url: https://raw.githubusercontent.com/huggingface/kernels/v${{ version }}/LICENSE
     sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     file_name: LICENSE
@@ -23,7 +23,7 @@ build:
   python:
     version_independent: ${{ is_abi3 }}
     entry_points:
-      - kernels = kernels.cli:main
+      - kernels = kernels._internals.cli:main
 
 requirements:
   build:
@@ -44,17 +44,20 @@ requirements:
     - maturin >=1,<2
   run:
     - python
-    - huggingface_hub >=1.10.0
+    - huggingface_hub >=1.32.0
     - packaging >=20.0
     - pyyaml >=6
-    - sigstore >=4,<5
     - tomlkit >=0.13.3
+  # kernels' metadata also lists tomli/typing-extensions for py<3.11, but the
+  # feedstock builds python >=${{ python_min }} (3.11), so they are not needed.
   extras:
     benchmark:
       - matplotlib-base >=3.7.0
       - numpy >=2.0.2
       - tabulate >=0.9.0
       - pytorch
+    sigstore:
+      - sigstore >=4,<5
     torch:
       - pytorch
     curated:
@@ -98,3 +101,4 @@ about:
 extra:
   recipe-maintainers:
     - baszalmstra
+    - setu4993
