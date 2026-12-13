@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.16.2"
+  version: "0.17.0"
 
 package:
   name: kernels
@@ -9,32 +9,45 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/k/kernels/kernels-${{ version }}.tar.gz
-    sha256: 4cf3be5e133ff5c7f5114410bffd3eee1eb98c6abd71d6ccbeb8307170364d50
+    sha256: 28cc712bd7f76165a67364ab1171b6896996355d57f3ec9d1c40ea2ead770bfc
   - url: https://raw.githubusercontent.com/huggingface/kernels/v${{ version }}/LICENSE
     sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     file_name: LICENSE
 
 build:
   number: 0
-  noarch: python
+  skip: is_abi3 and not is_python_min
+  script:
+    - ${{ PYTHON }} -m pip install . -vv
+    - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
   python:
+    version_independent: ${{ is_abi3 }}
     entry_points:
-      - kernels=kernels.cli:main
-  script: ${{ PYTHON }} -m pip install . -vv
+      - kernels = kernels.cli:main
 
 requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('rust') }}
+    - cargo-bundle-licenses
+    - if: build_platform != target_platform
+      then:
+        - python
+        - cross-python_${{ target_platform }}
+        - maturin >=1,<2
   host:
-    - python ${{ python_min }}.*
+    - if: is_abi3
+      then: python-abi3
+    - python
     - pip
-    - setuptools
+    - maturin >=1,<2
   run:
-    - python >=${{ python_min }}
+    - python
     - huggingface_hub >=1.10.0
-    - kernels-data >=0.16.0
     - packaging >=20.0
     - pyyaml >=6
     - sigstore >=4,<5
-    - tomli >=2.0
     - tomlkit >=0.13.3
   extras:
     benchmark:
@@ -58,17 +71,29 @@ tests:
         - kernels
       pip_check: true
       python_version:
-        - ${{ python_min }}.*
+        - if: is_abi3
+          then: ${{ python_min }}.*
         - "*"
   - script:
       - kernels --help
+  - if: is_abi3
+    then:
+      requirements:
+        run:
+          - abi3audit
+      script:
+        - if: unix
+          then: abi3audit $SP_DIR/kernels/_rust.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
+          else: abi3audit %SP_DIR%/kernels/_rust.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
 
 about:
   homepage: https://github.com/huggingface/kernels
   repository: https://github.com/huggingface/kernels
   summary: Download compute kernels from Hugging Face Hub
   license: Apache-2.0
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
 
 extra:
   recipe-maintainers:
