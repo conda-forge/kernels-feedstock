@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.19.0"
+  version: "0.19.1"
 
 package:
   name: kernels
@@ -9,7 +9,7 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/k/kernels/kernels-${{ version }}.tar.gz
-    sha256: 08a6c90ff4795f2b77913025f65a47a2fd90b338453988f6f6429c3ea71e98ed
+    sha256: 86950bdaead9890c68e9e87aed507167590f46e55994d08e9061db9150b2c173
   - url: https://raw.githubusercontent.com/huggingface/kernels/v${{ version }}/LICENSE
     sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     file_name: LICENSE
