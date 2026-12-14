@@ -167,6 +167,7 @@ dependency groups:
 | `kernels[extras=benchmark]` | `matplotlib-base` `numpy` `pytorch` `tabulate` |
 | `kernels[extras=curated-xpu]` | `apache-tvm-ffi` `einops` |
 | `kernels[extras=curated]` | `apache-tvm-ffi` `einops` `nvidia-cutlass-dsl` |
+| `kernels[extras=sigstore]` | `sigstore` |
 | `kernels[extras=torch]` | `pytorch` |
 
 [CEP-44]: https://github.com/conda/ceps/blob/main/cep-0044.md

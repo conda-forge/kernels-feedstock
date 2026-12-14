@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.18.1"
+  version: "0.18.2"
 
 package:
   name: kernels
@@ -9,7 +9,7 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/k/kernels/kernels-${{ version }}.tar.gz
-    sha256: b2279de29e438dce7aa9471600f73f0fedf2e90f56b7296d2b0d5b08f73c4579
+    sha256: b163e8869d922e883478e40d656d090cd6e33f735524c06e861790e3ab2e8f4c
   - url: https://raw.githubusercontent.com/huggingface/kernels/v${{ version }}/LICENSE
     sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     file_name: LICENSE
@@ -53,7 +53,6 @@ requirements:
     - huggingface_hub >=1.32.0
     - packaging >=20.0
     - pyyaml >=6
-    - sigstore >=4,<5
     - tomlkit >=0.13.3
   extras:
     benchmark:
@@ -70,6 +69,8 @@ requirements:
     curated-xpu:
       - einops
       - apache-tvm-ffi >=0.1.9,<0.2.0
+    sigstore:
+      - sigstore >=4,<5
 
 tests:
   - python:
