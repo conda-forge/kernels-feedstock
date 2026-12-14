@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.17.3"
+  version: "0.18.0"
 
 package:
   name: kernels
@@ -9,7 +9,7 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/k/kernels/kernels-${{ version }}.tar.gz
-    sha256: 780883a7094c3c41004f8ef3865d2b0b1a9f1edd6df77dfd92b832948bf49d40
+    sha256: a7d2718db9fa89458b5ec485cafc5672d6196f4d62651af03433cc43cb89e439
   - url: https://raw.githubusercontent.com/huggingface/kernels/v${{ version }}/LICENSE
     sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
     file_name: LICENSE
@@ -18,6 +18,10 @@ build:
   number: 0
   skip: is_abi3 and not is_python_min
   script:
+    # aws-lc-sys's ARM64 assembly uses GAS syntax, which cl.exe skips, so the
+    # link fails on the missing objects. Assemble it with clang-cl instead.
+    - if: target_platform == "win-arm64"
+      then: set "AWS_LC_SYS_CC=clang-cl"
     - ${{ PYTHON }} -m pip install . -vv
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
   python:
@@ -31,6 +35,8 @@ requirements:
     - ${{ stdlib('c') }}
     - ${{ compiler('rust') }}
     - cargo-bundle-licenses
+    - if: target_platform == "win-arm64"
+      then: clang
     - if: build_platform != target_platform
       then:
         - python
@@ -44,7 +50,7 @@ requirements:
     - maturin >=1,<2
   run:
     - python
-    - huggingface_hub >=1.10.0
+    - huggingface_hub >=1.32.0
     - packaging >=20.0
     - pyyaml >=6
     - sigstore >=4,<5
