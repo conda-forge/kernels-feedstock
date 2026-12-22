@@ -15,7 +15,7 @@ source:
     file_name: LICENSE
 
 build:
-  number: 1
+  number: 2
   skip: is_abi3 and not is_python_min
   script:
     # aws-lc-sys's ARM64 assembly uses GAS syntax, which cl.exe skips, so the
